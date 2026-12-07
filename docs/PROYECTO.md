@@ -36,6 +36,11 @@ La prioridad es ofrecer una experiencia rápida, sencilla y confiable para el ve
 - Descontar los insumos correspondientes del inventario local.
 - Advertir cuando no existan suficientes insumos críticos.
 - Evitar registrar pedidos que no puedan prepararse por falta de existencias.
+- Permitir al encargado agregar y quitar productos del catálogo.
+- Permitir incluir o quitar ingredientes durante la captura, respetando la selección inicial configurada por producto.
+- Mostrar los productos y variantes definidos en la sección 3.6 como catálogo inicial.
+- Permitir agregar varios productos y unidades al mismo pedido.
+- Después de capturar la comida, preguntar si desea agregar bebidas; permitir agregar una o más bebidas antes de continuar al resumen y cobro.
 
 Meta de rendimiento: captura de pedido en menos de 3 segundos, bajo condiciones normales de operación.
 
@@ -63,6 +68,7 @@ Controlar los siguientes insumos críticos:
 - Chile.
 - Limón.
 - Vasos.
+- Crema, ramen, pepino, cacahuate, chamoy, Clamato, cuerito, salsa Valentina y bolsas de papa, según las recetas configuradas.
 
 Características:
 
@@ -73,7 +79,80 @@ Características:
 - Mostrar alertas de existencias bajas.
 - Consultar y actualizar el inventario sin conexión.
 
-El consumo de insumos debe definirse mediante cantidades configurables por producto y topping.
+El consumo de insumos se define mediante cantidades configurables por producto y opción de ingrediente.
+
+El inventario se descuenta según los ingredientes y opciones que realmente quedaron seleccionados en el pedido, usando las recetas configuradas. Las cantidades iniciales de demostración aparecen en la sección 3.8.
+
+### 3.6 Catálogo inicial
+
+El catálogo inicial tendrá estos productos y precios en MXN:
+
+| Producto / variante | Precio | Volumen | Selección al capturar |
+|---|---:|---:|---|
+| Elote entero | $52 | — | Mayonesa, chile en polvo, queso y crema incluidos por defecto; editables en la compra. |
+| Elote en vaso grande | $78 | 1 litro | Mayonesa, chile en polvo, queso y crema incluidos por defecto; editables en la compra. |
+| Elote en vaso mediano | $67 | 500 ml | Mismos ingredientes por defecto, editables. |
+| Elote en vaso chico | $58 | 250 ml | Mismos ingredientes por defecto, editables. |
+| Tostilocos | $130 | — | Elegir un tipo de bolsa; pepino, Clamato, cuerito, salsa Valentina y limón incluidos por defecto. Elote, ramen y chamoy disponibles, sin marcar por defecto. |
+| Bebida chica | $25 | 400 ml | Opcional y sin seleccionar por defecto. |
+| Bebida grande | $38 | 600 ml | Opcional y sin seleccionar por defecto. |
+
+Las bebidas disponibles son Coca-Cola, Sprite, Manzanita y Fanta. El tipo de bolsa para Tostilocos debe elegirse al capturar entre Doritos, Tostitos y Takis. El encargado podrá mantener el catálogo agregando y quitando productos. No se deben borrar físicamente productos ya referenciados por ventas históricas.
+
+La selección por defecto de cada ingrediente se configura en el catálogo y puede cambiarse para cada pedido. Solo los ingredientes y opciones seleccionados consumen inventario. Las cantidades iniciales de receta están definidas en la sección 3.8 como valores inventados para la demostración. Se permiten varias bebidas en un pedido.
+
+### 3.7 Flujo de captura de demostración
+
+1. El vendedor agrega el primer alimento y personaliza sus ingredientes/opciones.
+2. La app pregunta «¿Desea agregar otro alimento?» (sí/no). Si responde sí, se agrega otro producto o unidad y se repite la pregunta; así se permiten varios elotes, Tostilocos y combinaciones en un pedido.
+3. Al terminar los alimentos, la app pregunta «¿Desea agregar bebidas?» (sí/no). Si responde sí, se eligen tamaño, sabor y cantidad; se pueden agregar varias bebidas.
+4. Se muestra el resumen completo y el total para registrar el cobro.
+
+### 3.8 Inventario de demostración
+
+La aplicación inicia con existencias variadas y recetas de ejemplo, editables desde el módulo de inventario/catálogo. Todas las cantidades de esta sección son datos de demostración inventados y no representan existencias o porciones reales del negocio. Se usan únicamente para que el prototipo pueda demostrar ventas, descuento de existencias y alertas desde la primera ejecución.
+
+#### Receta por producto
+
+| Producto | Consumos por unidad vendida |
+|---|---|
+| Elote entero | 1 elote, 20 g mayonesa, 3 g chile, 25 g queso, 20 ml crema |
+| Vaso grande (1 L) | 2 elotes, 1 vaso grande, 35 g mayonesa, 5 g chile, 45 g queso, 40 ml crema |
+| Vaso mediano (500 ml) | 1 elote, 1 vaso mediano, 25 g mayonesa, 3 g chile, 30 g queso, 25 ml crema |
+| Vaso chico (250 ml) | 1 elote, 1 vaso chico, 15 g mayonesa, 2 g chile, 18 g queso, 15 ml crema |
+| Tostilocos | 1 bolsa elegida, 50 g pepino, 60 ml Clamato, 40 g cuerito, 10 ml salsa Valentina, 1 limón |
+| Bebida chica (400 ml) | 1 botella del sabor elegido |
+| Bebida grande (600 ml) | 1 botella del sabor elegido |
+
+En Tostilocos, las opciones opcionales consumen adicionalmente: elote 1 pieza, ramen 1 paquete, cacahuate 20 g y chamoy 20 ml. Solo se descuentan las opciones seleccionadas. Las opciones incluidas por defecto consumen según la receta cuando permanecen seleccionadas.
+
+#### Existencias y umbrales iniciales de demostración
+
+El umbral mínimo activa la alerta de existencia baja cuando la cantidad disponible queda por debajo de ese valor.
+
+| Insumo | Existencia inicial | Umbral mínimo | Unidad |
+|---|---:|---:|---|
+| Elote | 40 | 8 | piezas |
+| Mayonesa | 3,000 | 500 | g |
+| Chile en polvo | 1,200 | 200 | g |
+| Queso | 2,500 | 400 | g |
+| Crema | 2,000 | 300 | ml |
+| Limón | 35 | 8 | piezas |
+| Vasos chicos | 40 | 10 | piezas |
+| Vasos medianos | 30 | 8 | piezas |
+| Vasos grandes | 20 | 5 | piezas |
+| Bolsas Doritos | 10 | 3 | piezas |
+| Bolsas Tostitos | 18 | 3 | piezas |
+| Bolsas Takis | 8 | 3 | piezas |
+| Ramen | 25 | 5 | paquetes |
+| Pepino | 12,000 | 3,000 | g |
+| Cacahuate | 1,800 | 300 | g |
+| Chamoy | 1,000 | 250 | ml |
+| Clamato | 1,500 | 300 | ml |
+| Cuerito | 1,200 | 250 | g |
+| Salsa Valentina | 900 | 200 | ml |
+| Bebidas de cada sabor chica | 8 | 2 | piezas por sabor |
+| Bebidas de cada sabor grande | 5 | 1 | piezas por sabor |
 
 ### 3.4 Modo offline
 
