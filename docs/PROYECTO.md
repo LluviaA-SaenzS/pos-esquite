@@ -1,5 +1,7 @@
 # El Esquite de Otito — Especificación del proyecto
 
+> **Prioridad vigente para la entrega de demostración (7 de diciembre de 2026):** El usuario cambió el objetivo inmediato a una PWA fácil de publicar y ver en Vercel. `apps/pwa` es el cliente activo. Se prioriza que la venta, el cobro y el inventario funcionen en un solo navegador, con persistencia local y caché offline; no se exige Android, Expo, backend ni sincronización para esta demo. Los requisitos Android/SQLite/API que siguen describen el alcance original y pueden retomarse después si se solicita.
+
 ## 1. Descripción general
 
 El Esquite de Otito es un sistema de punto de venta para un negocio de elotes preparados.

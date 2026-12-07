@@ -1,6 +1,6 @@
 # El Esquite de Otito
 
-Punto de venta Android offline-first para pedidos de elotes preparados. Requisitos y alcance: [docs/PROYECTO.md](docs/PROYECTO.md). Decisiones técnicas: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+Punto de venta demostrativo como PWA instalable, preparado para Vercel. El cliente web está en [apps/pwa](apps/pwa/README.md). Requisitos y alcance general: [docs/PROYECTO.md](docs/PROYECTO.md). Decisiones técnicas originales: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Backend
 
@@ -33,9 +33,9 @@ Rutas disponibles:
 
 El backend no debe desplegarse en un entorno con sistema de archivos efímero: SQLite debe apuntar a almacenamiento persistente. Fuera del entorno local debe servirse mediante HTTPS.
 
-## Aplicación Android
+## PWA
 
-El cliente Expo está en [apps/mobile](apps/mobile/README.md). Ejecuta la API primero y después inicia la app desde `apps/mobile` con `npm ci` y `npm start`. El catálogo, recetas y existencias iniciales son datos de demostración.
+Desde `apps/pwa`, ejecuta `npm ci` y `npm run dev`. Para publicar, importa el repositorio en Vercel y configura **Root Directory** como `apps/pwa`. La demostración guarda sus datos en el navegador y funciona sin Expo ni backend; consulta [apps/pwa/README.md](apps/pwa/README.md).
 
 ## Diseño
 

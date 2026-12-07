@@ -1,5 +1,7 @@
 # El Esquite de Otito — Arquitectura técnica
 
+> **Alcance vigente para la demostración web (7 de diciembre de 2026):** Por decisión expresa del usuario, la entrega activa es una PWA con React, TypeScript y Vite en `apps/pwa`, publicada como sitio estático en Vercel. Este cliente no usa Expo, backend ni SQLite. Conserva catálogo, inventario, ventas y movimientos en el almacenamiento local del navegador para que la demostración funcione también offline después de cargarla una vez. Los datos son locales a cada navegador y no se comparten entre dispositivos. La arquitectura Android/API/SQLite descrita abajo queda como propuesta futura, no como instrucción para la demostración actual. Si se requiere sincronización multi-dispositivo, evaluar Supabase antes de implementarla.
+
 ## 1. Arquitectura general
 
 El sistema utiliza una arquitectura offline-first. SQLite local es la persistencia inmediata de la aplicación Android. Las ventas se registran y descuentan del inventario en una transacción local antes de intentar sincronizarse.
